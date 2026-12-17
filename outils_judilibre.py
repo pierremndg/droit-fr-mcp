@@ -12,6 +12,7 @@ from typing import Any, Dict, List, Optional
 
 from fastmcp.exceptions import ToolError
 
+from nettoyage import ajouter_liens_judilibre
 from outils_communs import liste as _liste, verifier_date as _date
 
 # Libellés officiels (GET /taxonomy?id=filetype), repris pour éviter un appel.
@@ -45,7 +46,7 @@ def _resume(d: Dict[str, Any]) -> Dict[str, Any]:
     r = {k: d[k] for k in CHAMPS_RESUME if d.get(k) not in (None, "", [], False)}
     if d.get("files"):
         r["documents"] = documents(d["files"])
-    return r
+    return ajouter_liens_judilibre(r)
 
 
 def _numero(n: str) -> str:
@@ -136,7 +137,16 @@ def enregistrer(mcp, aides) -> None:
         decisions = [_resume(d) for d in r.get("results") or []]
         if seulement_avec_documents:
             decisions = [d for d in decisions if d.get("documents")]
-        return {"total": r.get("total"), "lot": r.get("batch"),
+        filtres = {"juridiction": juridiction}
+        for nom, val in (("chambre", chambre), ("publication", publication), ("solution", solution),
+                         ("theme", theme)):
+            if val:
+                filtres[nom] = val
+        if seulement_avec_documents:
+            filtres["seulement_avec_documents"] = True
+        return {"filtres_appliques": {"periode": f"{debut} au {fin or 'aujourd hui'}", "date_de": date_de,
+                                      "filtres": filtres},
+                "total": r.get("total"), "lot": r.get("batch"),
                 "lot_suivant": ((r.get("batch") or 0) + 1) if r.get("next_batch") else None,
                 "decisions": decisions}
 

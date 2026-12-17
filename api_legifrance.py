@@ -18,7 +18,7 @@ import requests
 import piste_http
 from piste_http import ErreurApi, statut_de
 from client_piste import ClientPiste
-from nettoyage import dates_lisibles, date_iso
+from nettoyage import ajouter_liens, dates_lisibles, date_iso
 from options_legifrance import construire_filtres, normaliser_tri
 from outils_communs import normaliser, normaliser_numero, trouver
 from datetime import date
@@ -416,7 +416,7 @@ class LegifranceAPI(ClientPiste):
         if date_version:
             article = self._article_a_date(article, date_version)
 
-        versions = self._versions(article)
+        versions = ajouter_liens(self._versions(article))
         resultat = {
             "code": code_info["titre"],
             "code_id": code_info["id"],
@@ -456,5 +456,5 @@ class LegifranceAPI(ClientPiste):
     })
 
     def _preparer(self, x):
-        """Après allègement : dates en millisecondes converties en dates lisibles."""
-        return dates_lisibles(x)
+        """Après allègement : dates lisibles et lien Légifrance à côté de chaque identifiant."""
+        return ajouter_liens(dates_lisibles(x))

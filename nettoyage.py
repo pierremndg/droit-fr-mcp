@@ -243,3 +243,69 @@ def morceau(texte: str, debut: int, taille: int = TAILLE_MORCEAU) -> dict:
             fin = retour + 1
     return {"debut": debut, "fin": fin, "taille_totale": total,
             "texte": texte[debut:fin], "suite": fin if fin < total else None}
+
+
+# ---------------------------------------------------------------------------
+# Liens Légifrance
+# ---------------------------------------------------------------------------
+
+_BASE_LEGIFRANCE = "https://www.legifrance.gouv.fr"
+# Préfixe de l'identifiant -> début du chemin du lien Légifrance
+_CHEMINS_LEGIFRANCE = {
+    "LEGIARTI": "codes/article_lc", "LEGITEXT": "codes/texte_lc",
+    "JORFTEXT": "jorf/id", "JORFARTI": "jorf/article_jo",
+    "JURITEXT": "juri/id", "CETATEXT": "ceta/id", "CONSTEXT": "cons/id",
+    "JUFITEXT": "jufi/id", "CNILTEXT": "cnil/id",
+    "KALICONT": "conv_coll/id", "KALITEXT": "conv_coll/id", "ACCOTEXT": "acco/id",
+}
+_MOTIF_ID_LEGIFRANCE = re.compile(r"^([A-Z]{4,5}(?:TEXT|ARTI|CONT))(\d{12})(?:_.*)?$")
+
+
+def lien_legifrance(identifiant: Any) -> Any:
+    """Lien Légifrance d'un identifiant (LEGIARTI000…, JURITEXT000…) ; None s'il n'est pas reconnu.
+    Un suffixe de date (_31-12-2006) est retiré : le lien mène à la version actuelle."""
+    m = _MOTIF_ID_LEGIFRANCE.match(identifiant.strip()) if isinstance(identifiant, str) else None
+    chemin = _CHEMINS_LEGIFRANCE.get(m.group(1)) if m else None
+    return f"{_BASE_LEGIFRANCE}/{chemin}/{m.group(1)}{m.group(2)}" if chemin else None
+
+
+def ajouter_liens(x: Any) -> Any:
+    """Ajoute un champ « lien » à côté de chaque « id » Légifrance reconnu (en place)."""
+    if isinstance(x, dict):
+        lien = lien_legifrance(x.get("id"))
+        if not lien:  # entrées de concordance / citation : articleId, à défaut textCid
+            lien = lien_legifrance(x.get("articleId")) or (
+                None if x.get("id") else lien_legifrance(x.get("textCid")))
+        if lien and "lien" not in x:
+            x["lien"] = lien
+        for v in list(x.values()):
+            ajouter_liens(v)
+    elif isinstance(x, list):
+        for v in x:
+            ajouter_liens(v)
+    return x
+
+
+def ajouter_tous_liens(x: Any) -> Any:
+    """Liens Légifrance et Judilibre, en place, sur une réponse d'outil."""
+    return ajouter_liens_judilibre(ajouter_liens(x))
+
+
+_BASE_JUDILIBRE = "https://www.courdecassation.fr/decision"
+_MOTIF_ID_JUDILIBRE = re.compile(r"^[0-9a-f]{24}$")
+
+
+def ajouter_liens_judilibre(x: Any) -> Any:
+    """Ajoute un champ « lien » (page de la décision sur courdecassation.fr) à côté de
+    chaque « id » Judilibre (24 caractères hexadécimaux), en place."""
+    if isinstance(x, dict):
+        ident = x.get("id")
+        if isinstance(ident, str) and _MOTIF_ID_JUDILIBRE.match(ident) and "lien" not in x:
+            x["lien"] = f"{_BASE_JUDILIBRE}/{ident}"
+        for v in list(x.values()):
+            ajouter_liens_judilibre(v)
+    elif isinstance(x, list):
+        for v in x:
+            ajouter_liens_judilibre(v)
+    return x
+

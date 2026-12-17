@@ -106,12 +106,15 @@ def enregistrer(mcp, aides) -> None:
             date_debut: Date début ISO (ex: 2023-01-15). Défaut : None
             date_fin: Date fin ISO (ex: 2023-12-15). Défaut : None
             tri: Ordre de tri. Valeurs: scorepub, score, date. Défaut: "scorepub"
+                ⚠️ scorepub classe les arrêts publiés avant les non publiés : pour chercher du récent,
+                utiliser "date", et dire quel tri est utilisé.
             ordre: Sens du tri (desc, asc). Défaut: "desc"
             nombre_resultats: Résultats par page (max 50). Défaut: 20
             page: Numéro de page (commence à 0). Défaut : 0
             publication: Niveau(x) de publication, séparés par des virgules : b (Bulletin),
                 r (Rapport), l (Lettres de chambre), c (Communiqué), n (non publié).
-                Ex. "b,r" pour les arrêts les plus importants. Défaut : None
+                ⚠️ Ce filtre écarte tous les autres niveaux, y compris les arrêts récents non publiés :
+                demander à l'utilisateur avant de l'utiliser, puis l'annoncer. Défaut : None (aucun filtre)
             operateur: Combinaison des mots : "and" (tous), "or" (au moins un), "exact"
                 (expression exacte). Défaut : "and"
             champs: Chercher seulement dans certaines parties, séparées par des virgules :
@@ -181,7 +184,21 @@ def enregistrer(mcp, aides) -> None:
             aides.logger.error("Erreur lors de la recherche Judilibre : %s", type(e).__name__)
             raise ToolError(f"Erreur lors de la recherche Judilibre : {e}")
 
-        return results if results else {"total": 0, "results": []}
+        # Filtres réellement envoyés, affichés dans chaque réponse pour que rien ne soit écarté en silence.
+        filtres = {nom: val for nom, val in (
+            ("juridiction", juridiction), ("localisation", localisation), ("chambre", chambre),
+            ("type_decision", type_decision), ("theme", theme), ("solution", solution),
+            ("date_debut", date_debut), ("date_fin", date_fin), ("publication", publication),
+            ("champs", champs), ("avec_documents", avec_documents)) if val}
+        if interet_particulier:
+            filtres["interet_particulier"] = True
+        info = {"filtres": filtres or "aucun",
+                "tri": f"{tri} ({ordre})",
+                "note_tri": ("scorepub : arrêts publiés classés avant les non publiés" if tri == "scorepub"
+                             else "tri sans priorité de publication")}
+        if not isinstance(results, dict) or not results:
+            results = {"total": 0, "results": []}
+        return {"filtres_appliques": info, **results}
 
     @mcp.tool
     def consulter_decision_judilibre(

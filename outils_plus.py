@@ -17,7 +17,7 @@ from typing import Any, Callable, Dict, List, Optional
 
 from fastmcp.exceptions import ToolError
 
-from nettoyage import alleger, plan
+from nettoyage import ajouter_tous_liens, alleger, plan
 from outils_communs import normaliser as _norm, normaliser_numero
 
 TAILLE_MAX = 120_000
@@ -63,7 +63,7 @@ def reponse(x: Any, brut: bool) -> Any:
     """Réponse d'un outil : brute si brut, sinon allégée (ou, trop longue, remplacée par son plan)."""
     if brut:
         return x
-    x = alleger(x)
+    x = ajouter_tous_liens(alleger(x))
     taille = len(json.dumps(x, ensure_ascii=False, default=str))
     if taille > TAILLE_MAX:
         return {

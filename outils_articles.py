@@ -8,7 +8,7 @@ from typing import Any, Dict, List, Optional
 from fastmcp.exceptions import ToolError
 
 from datetime import date as _Jour
-from nettoyage import date_iso, sans_html
+from nettoyage import ajouter_tous_liens, date_iso, sans_html
 from piste_http import QuotaBloque, statut_de
 from outils_communs import PORTEE_CITATION, liste as _liste, verifier_date as _date
 from outils_plus import MAX_CITATIONS, extraire_citations, extraire_textes_numerotes, numero_visa, reponse
@@ -94,18 +94,18 @@ def enregistrer(mcp, aides) -> None:
             diff = [l for l in difflib.ndiff(phrases(ta), phrases(tb)) if l[:1] in "+-"]
             version = lambda x: {"id": x.get("id"), "num": x.get("num"), "etat": x.get("etat"),
                                  "debut": date_iso(x.get("dateDebut")), "fin": date_iso(x.get("dateFin"))}
-            return {
+            return ajouter_tous_liens({
                 "meme_version": a.get("id") == b.get("id"),
                 "avant": {**version(a), "date": d1, "texte": " ".join(phrases(ta))},
                 "apres": {**version(b), "date": d2, "texte": " ".join(phrases(tb))},
                 "differences": diff or ["Aucune différence de texte."],
-            }
+            })
 
         if modifie_depuis:
             d = _date(modifie_depuis, "modifie_depuis")
             r = article_par_code(code, numero)
             nouvelles = [v for v in r["toutes_les_versions"] if (v.get("debut") or "") > d]
-            return {
+            return ajouter_tous_liens({
                 "code": r["code"],
                 "article": r["article"].get("num"),
                 "etat_actuel": r["article"].get("etat"),
@@ -113,7 +113,7 @@ def enregistrer(mcp, aides) -> None:
                 "versions_depuis": nouvelles,
                 "toutes_les_versions": r["toutes_les_versions"],
                 **({"remarque": r["remarque"]} if r.get("remarque") else {}),
-            }
+            })
 
         if article_id and article_id.strip():
             art = article_brut(article_id)
@@ -438,4 +438,4 @@ def enregistrer(mcp, aides) -> None:
                 except ToolError:
                     suivant["remarque"] = "Décision non lisible dans Judilibre : chaîne interrompue ici."
                     break
-        return sortie
+        return ajouter_tous_liens(sortie)

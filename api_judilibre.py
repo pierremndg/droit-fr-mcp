@@ -15,6 +15,7 @@ Remarques :
 import requests
 from piste_http import ErreurApi, statut_de
 from client_piste import ClientPiste
+from nettoyage import ajouter_liens_judilibre
 from typing import Any, Dict, List, Optional
 
 # Zones d'une décision que l'on peut lire séparément
@@ -336,6 +337,10 @@ class JudilibreAPI(ClientPiste):
         # documents associés et historique
         "files", "name", "url", "date", "timeline",
     })
+
+    def _preparer(self, x):
+        """Après allègement : lien de la décision à côté de chaque identifiant Judilibre."""
+        return ajouter_liens_judilibre(x)
 
     # Lecture d'une partie seulement d'une décision
     @classmethod
