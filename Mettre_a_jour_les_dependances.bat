@@ -5,7 +5,7 @@ cd /d "%~dp0"
 set "PY="
 if exist ".venv\Scripts\python.exe" set "PY=.venv\Scripts\python.exe"
 if not defined PY (
-  echo Installez d'abord le projet ^(MODE_D_EMPLOI.md, partie B^).
+  echo Installez d'abord le projet ^(README, partie Installer^).
   pause
   exit /b 1
 )

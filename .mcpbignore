@@ -22,7 +22,6 @@ Légifrance.json
 Mettre_a_jour_les_dependances.bat
 mettre_a_jour_les_dependances.command
 mettre_a_jour_les_dependances.py
-MODE_D_EMPLOI.md
 dist
 *.egg-info
 build
