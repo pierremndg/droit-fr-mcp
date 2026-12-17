@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "droit-fr-mcp": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "--directory", "${PLUGIN_ROOT}", "python", "droit_fr_mcp.py"],
+      "env": {
+        "PISTE_DOSSIER_CLES": "${PLUGIN_DATA}/cles",
+        "UV_PROJECT_ENVIRONMENT": "${PLUGIN_DATA}/venv",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

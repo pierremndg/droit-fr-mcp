@@ -1,0 +1,36 @@
+{
+  "name": "droit-fr-mcp",
+  "version": "1.0.0",
+  "description": "Droit français officiel (Légifrance, Judilibre) et européen (EUR-Lex) pour l'IA : 44 outils et la fiche de méthodes qui explique comment les enchaîner. Nécessite des clés PISTE gratuites (piste.gouv.fr).",
+  "author": { "name": "Pierre Mondange" },
+  "license": "MIT",
+  "keywords": ["droit", "legifrance", "judilibre", "eur-lex", "france"],
+  "userConfig": {
+    "piste_client_id": {
+      "type": "string",
+      "title": "Identifiant client PISTE",
+      "description": "Fourni par piste.gouv.fr (compte gratuit, application abonnée aux API Légifrance et Judilibre).",
+      "sensitive": true,
+      "required": true
+    },
+    "piste_client_secret": {
+      "type": "string",
+      "title": "Secret PISTE",
+      "description": "Fourni par piste.gouv.fr avec l'identifiant. Masqué à l'écran et rangé dans le coffre à identifiants de l'application.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "droit-fr-mcp": {
+      "command": "uv",
+      "args": ["run", "--directory", "${CLAUDE_PLUGIN_ROOT}", "python", "droit_fr_mcp.py"],
+      "env": {
+        "PISTE_CLIENT_ID": "${user_config.piste_client_id}",
+        "PISTE_CLIENT_SECRET": "${user_config.piste_client_secret}",
+        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/venv",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  }
+}

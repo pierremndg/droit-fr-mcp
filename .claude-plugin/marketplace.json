@@ -1,0 +1,11 @@
+{
+  "name": "droit-fr-mcp",
+  "owner": { "name": "Pierre Mondange" },
+  "plugins": [
+    {
+      "name": "droit-fr-mcp",
+      "source": "./",
+      "description": "Droit français officiel (Légifrance, Judilibre) et droit de l'UE (EUR-Lex) pour votre IA."
+    }
+  ]
+}

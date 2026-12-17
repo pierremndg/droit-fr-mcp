@@ -1,0 +1,4 @@
+# Fins de ligne fixes pour les lanceurs (sinon le .command casse sur macOS)
+*.bat     text eol=crlf
+*.command text eol=lf
+*.sh      text eol=lf

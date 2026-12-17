@@ -1,0 +1,55 @@
+{
+  "manifest_version": "0.4",
+  "name": "droit-fr-mcp",
+  "display_name": "Droit français (droit-fr-mcp)",
+  "version": "1.0.0",
+  "description": "Consulter le droit français officiel (Légifrance, Judilibre) et européen (EUR-Lex) depuis l'IA, avec 44 outils.",
+  "long_description": "Donne à l'IA l'accès aux textes officiels : articles de code à une date donnée, versions et historique, citations, jurisprudence de la Cour de cassation, conventions collectives, droit de l'Union européenne. Nécessite des clés PISTE gratuites (piste.gouv.fr). Vos clés sont enregistrées de façon sécurisée par l'application.",
+  "author": {
+    "name": "Pierre Mondange"
+  },
+  "license": "MIT",
+  "keywords": [
+    "droit",
+    "legifrance",
+    "judilibre",
+    "eur-lex",
+    "france"
+  ],
+  "server": {
+    "type": "uv",
+    "entry_point": "droit_fr_mcp.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "python",
+        "droit_fr_mcp.py"
+      ],
+      "env": {
+        "PISTE_CLIENT_ID": "${user_config.piste_client_id}",
+        "PISTE_CLIENT_SECRET": "${user_config.piste_client_secret}",
+        "PYTHONIOENCODING": "utf-8"
+      }
+    }
+  },
+  "tools_generated": true,
+  "user_config": {
+    "piste_client_id": {
+      "type": "string",
+      "title": "Identifiant client PISTE",
+      "description": "Fourni par piste.gouv.fr (compte gratuit, application abonnée aux API Légifrance et Judilibre).",
+      "sensitive": true,
+      "required": true
+    },
+    "piste_client_secret": {
+      "type": "string",
+      "title": "Secret PISTE",
+      "description": "Fourni par piste.gouv.fr avec l'identifiant. Il est enregistré de façon sécurisée et masqué à l'écran.",
+      "sensitive": true,
+      "required": true
+    }
+  }
+}
