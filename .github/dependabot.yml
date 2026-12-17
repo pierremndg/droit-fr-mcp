@@ -1,0 +1,15 @@
+# Propose chaque semaine une mise à jour des dépendances Python (pyproject.toml)
+# et des actions GitHub. Les tests doivent passer avant d'accepter la proposition.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      dependances:
+        patterns: ["*"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

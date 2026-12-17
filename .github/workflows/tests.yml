@@ -1,0 +1,46 @@
+# Lance les tests hors ligne (aucun appel réseau, aucun secret nécessaire) sous
+# Windows, Linux et macOS, avec Python 3.11 (version minimale), 3.12, 3.13, 3.14 et 3.15.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          allow-prereleases: true
+
+      - name: Installer le projet
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+
+      - name: Lancer les tests
+        env:
+          PISTE_ETAT_DIR: ${{ runner.temp }}/etat
+        run: python -m unittest discover -s tests -v
+
+      - name: Vérifier que l'installation contient tous les modules
+        # Depuis un autre dossier, pour ne pas importer les fichiers du dépôt :
+        # détecte un module oublié dans py-modules (pyproject.toml).
+        working-directory: ${{ runner.temp }}
+        run: python -c "import droit_fr_mcp"

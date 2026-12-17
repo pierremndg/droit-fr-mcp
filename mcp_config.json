@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "droit-fr-mcp": {
+      "command": "uv",
+      "args": ["run", "--directory", "${PLUGIN_ROOT}", "python", "droit_fr_mcp.py"],
+      "env": {
+        "PISTE_CLIENT_ID": "${PISTE_CLIENT_ID}",
+        "PISTE_CLIENT_SECRET": "${PISTE_CLIENT_SECRET}",
+        "UV_PROJECT_ENVIRONMENT": "${PLUGIN_DATA}/venv",
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "variables": [
+        {
+          "name": "PISTE_CLIENT_ID",
+          "title": "Identifiant client PISTE",
+          "description": "Fourni par piste.gouv.fr (compte gratuit, application abonnée aux API Légifrance et Judilibre).",
+          "link": "https://piste.gouv.fr"
+        },
+        {
+          "name": "PISTE_CLIENT_SECRET",
+          "title": "Secret PISTE",
+          "description": "Fourni par piste.gouv.fr avec l'identifiant.",
+          "link": "https://piste.gouv.fr"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "droit-fr-mcp"
+version = "1.0.0"
+description = "Serveur MCP pour interroger les API publiques du droit français (Légifrance et JudiLibre) et de l'Union européenne (EUR-Lex)"
+authors = [
+    {name = "Pierre Mondange"},
+    {name = "Jean-Michel Tanguy"}
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["mcp", "legifrance", "judilibre", "droit", "juridique", "france", "api"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Legal Industry",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = [
+    "fastmcp>=4.2,<5",
+    "requests>=2.34.2",
+    "python-dotenv>=1.2.4",
+    "keyring>=25",
+]
+
+[project.scripts]
+droit-fr-mcp = "droit_fr_mcp:main"
+
+[tool.setuptools]
+py-modules = [
+    "api_eurlex",
+    "api_judilibre",
+    "api_legifrance",
+    "client_piste",
+    "documentation_filtres",
+    "droit_fr_mcp",
+    "filet_taille",
+    "identifiants",
+    "nettoyage",
+    "options_legifrance",
+    "outils_articles",
+    "outils_avances",
+    "outils_communs",
+    "outils_complements",
+    "outils_consultation",
+    "outils_conventions_jo",
+    "outils_judilibre",
+    "outils_judilibre_base",
+    "outils_parlement",
+    "outils_plus",
+    "outils_recherche",
+    "outils_textes",
+    "outils_ue",
+    "piste_http",
+]
+
+[tool.uv]
+# Le serveur se lance par « python droit_fr_mcp.py » : uv n'a qu'à installer les dépendances,
+# sans construire le paquet (ce qui écrivait dans le dossier du plugin, parfois en lecture seule).
+package = false

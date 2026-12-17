@@ -1,0 +1,14 @@
+{
+  "name": "droit-fr-mcp",
+  "displayName": "Droit français (droit-fr-mcp)",
+  "description": "Droit français officiel (Légifrance, Judilibre) et européen (EUR-Lex) pour l'IA : 44 outils et la fiche de méthodes qui explique comment les enchaîner. Nécessite des clés PISTE gratuites (piste.gouv.fr).",
+  "version": "1.0.0",
+  "license": "MIT",
+  "keywords": [
+    "droit",
+    "legifrance",
+    "judilibre",
+    "eur-lex",
+    "france"
+  ]
+}

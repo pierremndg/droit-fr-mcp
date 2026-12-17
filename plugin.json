@@ -1,0 +1,7 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "droit-fr-mcp",
+  "version": "1.0.0",
+  "description": "Droit français officiel (Légifrance, Judilibre) et européen (EUR-Lex) pour l'IA : 44 outils et la fiche de méthodes qui explique comment les enchaîner. Nécessite des clés PISTE gratuites (piste.gouv.fr).",
+  "keywords": ["droit", "legifrance", "judilibre", "eur-lex", "france"]
+}
