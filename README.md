@@ -8,9 +8,6 @@ Légifrance · Judilibre · droit de l'Union européenne</p>
 <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-informational">
 <img alt="Protocole MCP" src="https://img.shields.io/badge/protocole-MCP-8A2BE2">
 </p>
-<p>
-<a href="#-installer">Installer</a> · <a href="#-1-obtenir-vos-clés-piste">Clés PISTE</a> · <a href="#-les-44-outils">Les 44 outils</a>
-</p>
 </div>
 
 ---
@@ -22,20 +19,22 @@ via l'API PISTE de l'État, ainsi que le **droit de l'Union européenne** (EUR-L
 (toute application d'IA compatible MCP).
 
 
-**Sommaire** (un lien pour GitHub, un pour Obsidian)
+**Sommaire**
 
-- 🚀 Installer : [GitHub](#-installer) · [[#🚀 Installer|Obsidian]]
-  - 🔑 1. Obtenir vos clés PISTE : [GitHub](#-1-obtenir-vos-cl%C3%A9s-piste) · [[#🔑 1. Obtenir vos clés PISTE|Obsidian]]
-  - 📦 2. Installer, choisir la méthode : [GitHub](#-2-installer-choisir-la-m%C3%A9thode) · [[#📦 2. Installer, choisir la méthode|Obsidian]]
-  - 🗝️ 3. Ranger vos clés : [GitHub](#%EF%B8%8F-3-ranger-vos-cl%C3%A9s) · [[#🗝️ 3. Ranger vos clés|Obsidian]]
-  - ✅ 4. Vérifier : [GitHub](#-4-v%C3%A9rifier) · [[#✅ 4. Vérifier|Obsidian]]
-  - 🆘 Si ça ne marche pas : [GitHub](#-si-%C3%A7a-ne-marche-pas) · [[#🆘 Si ça ne marche pas|Obsidian]]
-- 🔐 Comment le serveur lit les clés : [GitHub](#-comment-le-serveur-lit-les-cl%C3%A9s) · [[#🔐 Comment le serveur lit les clés|Obsidian]]
-- 🛡️ Protection du quota : [GitHub](#%EF%B8%8F-protection-du-quota) · [[#🛡️ Protection du quota|Obsidian]]
-- 🧰 Les 44 outils : [GitHub](#-les-44-outils) · [[#🧰 Les 44 outils|Obsidian]]
-- 🧠 Compétence pour l'IA : [GitHub](#-comp%C3%A9tence-pour-lia) · [[#🧠 Compétence pour l'IA|Obsidian]]
-- 🔄 Mettre à jour : [GitHub](#-mettre-%C3%A0-jour) · [[#🔄 Mettre à jour|Obsidian]]
-- ✅ Tests : [GitHub](#-tests) · [[#✅ Tests|Obsidian]]
+- [🚀 Installer](#-installer)
+  - [🔑 1. Obtenir vos clés PISTE](#-1-obtenir-vos-cl%C3%A9s-piste)
+  - [📦 2. Installer, choisir la méthode](#-2-installer-choisir-la-m%C3%A9thode)
+  - [🗝️ 3. Ranger vos clés](#%EF%B8%8F-3-ranger-vos-cl%C3%A9s)
+  - [✅ 4. Vérifier](#-4-v%C3%A9rifier)
+  - [🆘 Si ça ne marche pas](#-si-%C3%A7a-ne-marche-pas)
+- [🔐 Comment le serveur lit les clés](#-comment-le-serveur-lit-les-cl%C3%A9s)
+- [🛡️ Protection du quota](#%EF%B8%8F-protection-du-quota)
+- [🧰 Les 44 outils](#-les-44-outils)
+- [🧠 Compétence pour l'IA](#-comp%C3%A9tence-pour-lia)
+- [🔄 Mettre à jour](#-mettre-%C3%A0-jour)
+- [✅ Tests](#-tests)
+
+*Une version de l'installation avec des liens pour Obsidian est dans le fichier `MODE_D_EMPLOI.md`.*
 
 ## En un coup d'œil
 
